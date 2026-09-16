@@ -52,8 +52,8 @@ describe("jointAngles", () => {
   });
 });
 
-describe('quasiStaticMoments', () => {
-  it('일직선으로 서면 모멘트 0', () => {
+describe("quasiStaticMoments", () => {
+  it("일직선으로 서면 모멘트 0", () => {
     const m = quasiStaticMoments(standing, 70);
     expect(m.knee).toBeCloseTo(0);
     expect(m.hip).toBeCloseTo(0);
