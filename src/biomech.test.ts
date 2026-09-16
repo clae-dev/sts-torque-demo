@@ -39,7 +39,7 @@ describe("jointAngles", () => {
     expect(a.hip).toBeCloseTo(180);
     expect(a.knee).toBeCloseTo(180);
   });
-  it('앉은 자세는 고관절·무릎 약 90도', () => {
+  it("앉은 자세는 고관절·무릎 약 90도", () => {
     const sit: Leg = {
       ...standing,
       shoulder: { x: -0.45, y: -0.95 },
