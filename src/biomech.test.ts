@@ -28,7 +28,7 @@ describe("angleAt", () => {
       90,
     );
   });
-  it('같은 점이면 NaN', () => {
+  it("같은 점이면 NaN", () => {
     expect(angleAt({ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 1, y: 0 })).toBeNaN();
   });
 });
