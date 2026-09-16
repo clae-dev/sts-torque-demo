@@ -33,8 +33,8 @@ describe("angleAt", () => {
   });
 });
 
-describe('jointAngles', () => {
-  it('곧게 선 자세는 고관절·무릎 180도', () => {
+describe("jointAngles", () => {
+  it("곧게 선 자세는 고관절·무릎 180도", () => {
     const a = jointAngles(standing);
     expect(a.hip).toBeCloseTo(180);
     expect(a.knee).toBeCloseTo(180);
