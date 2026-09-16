@@ -1,5 +1,13 @@
-import { describe, expect, it } from 'vitest';
-import { angleAt, jointAngles, quasiStaticMoments, SitToStandCounter, type Leg, G, WINTER } from './biomech';
+import { describe, expect, it } from "vitest";
+import {
+  angleAt,
+  jointAngles,
+  quasiStaticMoments,
+  SitToStandCounter,
+  type Leg,
+  G,
+  WINTER,
+} from "./biomech";
 
 // 오른쪽(+x)을 보는 사람, y는 아래로 증가 (화면 좌표와 같음)
 const standing: Leg = {
@@ -11,10 +19,14 @@ const standing: Leg = {
   toe: { x: 0.15, y: 0.02 },
 };
 
-describe('angleAt', () => {
-  it('곧은 선은 180도, 직각은 90도', () => {
-    expect(angleAt({ x: 0, y: -1 }, { x: 0, y: 0 }, { x: 0, y: 1 })).toBeCloseTo(180);
-    expect(angleAt({ x: 1, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 1 })).toBeCloseTo(90);
+describe("angleAt", () => {
+  it("곧은 선은 180도, 직각은 90도", () => {
+    expect(
+      angleAt({ x: 0, y: -1 }, { x: 0, y: 0 }, { x: 0, y: 1 }),
+    ).toBeCloseTo(180);
+    expect(angleAt({ x: 1, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 1 })).toBeCloseTo(
+      90,
+    );
   });
   it('같은 점이면 NaN', () => {
     expect(angleAt({ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 1, y: 0 })).toBeNaN();
