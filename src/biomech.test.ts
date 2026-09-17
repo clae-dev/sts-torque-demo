@@ -59,7 +59,7 @@ describe("quasiStaticMoments", () => {
     expect(m.hip).toBeCloseTo(0);
   });
 
-  it('엉덩이를 뒤로 뺀 반쯤 일어선 자세: 무릎·고관절 모두 신전 모멘트(양수)', () => {
+  it("엉덩이를 뒤로 뺀 반쯤 일어선 자세: 무릎·고관절 모두 신전 모멘트(양수)", () => {
     const half: Leg = {
       ...standing,
       knee: { x: 0.15, y: -0.4 },
