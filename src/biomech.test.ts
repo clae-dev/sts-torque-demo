@@ -141,7 +141,7 @@ describe("SitToStandCounter", () => {
     expect(c.fiveRepTime).toBeCloseTo(expected, 5);
   });
 
-  it('세 번만 하면 시간은 없음', () => {
+  it("세 번만 하면 시간은 없음", () => {
     const { c } = simulate(3);
     expect(c.state.count).toBe(3);
     expect(c.fiveRepTime).toBeNull();
