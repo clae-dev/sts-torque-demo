@@ -108,7 +108,7 @@ describe("quasiStaticMoments", () => {
   });
 });
 
-describe('SitToStandCounter', () => {
+describe("SitToStandCounter", () => {
   /** 앉음(1s) → 숙임 → 일어섬 → 섬 → 앉음 을 n번, 30fps */
   function simulate(n: number) {
     const c = new SitToStandCounter();
