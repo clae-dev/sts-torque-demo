@@ -149,8 +149,13 @@ describe("SitToStandCounter", () => {
 
   it("엉덩이가 뜨면 loaded", () => {
     const c = new SitToStandCounter();
-    for (let i = 0; i < 10; i++) c.update(i / 30, { hip: 100, knee: 95, ankle: 90 }, 500, 100);
-    expect(c.update(0.4, { hip: 100, knee: 95, ankle: 90 }, 500, 100).loaded).toBe(false);
-    expect(c.update(0.5, { hip: 120, knee: 130, ankle: 90 }, 480, 100).loaded).toBe(true);
+    for (let i = 0; i < 10; i++)
+      c.update(i / 30, { hip: 100, knee: 95, ankle: 90 }, 500, 100);
+    expect(
+      c.update(0.4, { hip: 100, knee: 95, ankle: 90 }, 500, 100).loaded,
+    ).toBe(false);
+    expect(
+      c.update(0.5, { hip: 120, knee: 130, ankle: 90 }, 480, 100).loaded,
+    ).toBe(true);
   });
 });
