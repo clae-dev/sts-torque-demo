@@ -132,7 +132,7 @@ describe("SitToStandCounter", () => {
     return { c, t0 };
   }
 
-  it('다섯 번 세고 시간을 잰다', () => {
+  it("다섯 번 세고 시간을 잰다", () => {
     const { c, t0 } = simulate(5);
     expect(c.state.count).toBe(5);
     expect(c.state.startT).toBeCloseTo(t0, 5);
