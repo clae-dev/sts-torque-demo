@@ -127,7 +127,7 @@ export class MovingAverage {
   }
 }
 
-export type Phase = 'unknown' | 'sit' | 'rise' | 'stand';
+export type Phase = "unknown" | "sit" | "rise" | "stand";
 
 export interface RepEvent {
   t: number;
