@@ -87,7 +87,7 @@ describe("quasiStaticMoments", () => {
     expect(b.hip).toBeCloseTo(a.hip);
   });
 
-  it('손계산과 일치', () => {
+  it("손계산과 일치", () => {
     const l: Leg = {
       ...standing,
       hip: { x: -0.2, y: -0.7 },
