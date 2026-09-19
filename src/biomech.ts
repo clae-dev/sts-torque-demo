@@ -155,7 +155,13 @@ export interface CounterState {
  */
 export class SitToStandCounter {
   readonly target = 5;
-  private s: CounterState = { phase: 'unknown', count: 0, startT: null, fifthT: null, loaded: false };
+  private s: CounterState = {
+    phase: "unknown",
+    count: 0,
+    startT: null,
+    fifthT: null,
+    loaded: false,
+  };
   private seatHipAngle = NaN;
   private seatHipY = NaN;
   private sitSamples: { a: number; y: number }[] = [];
