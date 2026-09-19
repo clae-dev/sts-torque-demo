@@ -71,7 +71,7 @@ describe("quasiStaticMoments", () => {
     expect(m.hip).toBeGreaterThan(0);
   });
 
-  it('좌우를 뒤집어도(왼쪽을 보는 사람) 같은 값', () => {
+  it("좌우를 뒤집어도(왼쪽을 보는 사람) 같은 값", () => {
     const half: Leg = {
       ...standing,
       knee: { x: 0.15, y: -0.4 },
