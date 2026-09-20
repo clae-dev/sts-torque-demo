@@ -171,7 +171,13 @@ export class SitToStandCounter {
   }
 
   reset(): void {
-    this.s = { phase: 'unknown', count: 0, startT: null, fifthT: null, loaded: false };
+    this.s = {
+      phase: "unknown",
+      count: 0,
+      startT: null,
+      fifthT: null,
+      loaded: false,
+    };
     this.seatHipAngle = NaN;
     this.seatHipY = NaN;
     this.sitSamples = [];
