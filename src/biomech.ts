@@ -194,8 +194,8 @@ export class SitToStandCounter {
     const standing = a.knee > 155 && a.hip > 150;
 
     if (sitting) {
-      if (this.s.phase !== 'sit') this.sitSamples = [];
-      this.s.phase = 'sit';
+      if (this.s.phase !== "sit") this.sitSamples = [];
+      this.s.phase = "sit";
       this.sitSamples.push({ a: a.hip, y: hipY });
       if (this.sitSamples.length > 30) this.sitSamples.shift();
       this.seatHipAngle = median(this.sitSamples.map((p) => p.a));
