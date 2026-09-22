@@ -200,7 +200,11 @@ export class SitToStandCounter {
       if (this.sitSamples.length > 30) this.sitSamples.shift();
       this.seatHipAngle = median(this.sitSamples.map((p) => p.a));
       this.seatHipY = median(this.sitSamples.map((p) => p.y));
-      if (this.s.startT === null && this.s.count === 0 && a.hip < this.seatHipAngle - 10) {
+      if (
+        this.s.startT === null &&
+        this.s.count === 0 &&
+        a.hip < this.seatHipAngle - 10
+      ) {
         this.s.startT = t;
       }
     } else if (standing) {
