@@ -214,9 +214,9 @@ export class SitToStandCounter {
         if (this.s.count === this.target && this.s.fifthT === null)
           this.s.fifthT = t;
       }
-      this.s.phase = 'stand';
-    } else if (this.s.phase === 'sit') {
-      this.s.phase = 'rise';
+      this.s.phase = "stand";
+    } else if (this.s.phase === "sit") {
+      this.s.phase = "rise";
       if (this.s.startT === null && this.s.count === 0) this.s.startT = t;
     }
 
