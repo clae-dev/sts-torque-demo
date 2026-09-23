@@ -220,8 +220,10 @@ export class SitToStandCounter {
       if (this.s.startT === null && this.s.count === 0) this.s.startT = t;
     }
 
-    const lifted = Number.isFinite(this.seatHipY) && hipY < this.seatHipY - 0.08 * thighLen;
-    this.s.loaded = this.s.phase === 'stand' || (this.s.phase !== 'unknown' && lifted);
+    const lifted =
+      Number.isFinite(this.seatHipY) && hipY < this.seatHipY - 0.08 * thighLen;
+    this.s.loaded =
+      this.s.phase === "stand" || (this.s.phase !== "unknown" && lifted);
     return this.state;
   }
 
