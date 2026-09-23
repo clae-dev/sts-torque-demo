@@ -245,7 +245,13 @@ function median(xs: number[]): number {
 export function pickSide(visibility: (i: number) => number): SideName {
   const score = (side: SideName) => {
     const ix = LEG_INDEX[side];
-    return visibility(ix.hip) + visibility(ix.knee) + visibility(ix.ankle) + visibility(ix.heel) + visibility(ix.toe);
+    return (
+      visibility(ix.hip) +
+      visibility(ix.knee) +
+      visibility(ix.ankle) +
+      visibility(ix.heel) +
+      visibility(ix.toe)
+    );
   };
   return score('left') >= score('right') ? 'left' : 'right';
 }
