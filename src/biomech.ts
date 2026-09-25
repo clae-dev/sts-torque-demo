@@ -253,7 +253,7 @@ export function pickSide(visibility: (i: number) => number): SideName {
       visibility(ix.toe)
     );
   };
-  return score('left') >= score('right') ? 'left' : 'right';
+  return score("left") >= score("right") ? "left" : "right";
 }
 
 export function legFrom(points: ArrayLike<P2>, side: SideName, sx = 1, sy = 1): Leg {
