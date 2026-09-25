@@ -256,7 +256,12 @@ export function pickSide(visibility: (i: number) => number): SideName {
   return score("left") >= score("right") ? "left" : "right";
 }
 
-export function legFrom(points: ArrayLike<P2>, side: SideName, sx = 1, sy = 1): Leg {
+export function legFrom(
+  points: ArrayLike<P2>,
+  side: SideName,
+  sx = 1,
+  sy = 1,
+): Leg {
   const ix = LEG_INDEX[side];
   const p = (i: number): P2 => ({ x: points[i].x * sx, y: points[i].y * sy });
   return {
