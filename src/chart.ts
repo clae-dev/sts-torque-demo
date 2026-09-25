@@ -27,7 +27,10 @@ export function drawChart(canvas: HTMLCanvasElement, o: ChartOptions): void {
   const cssW = canvas.clientWidth;
   const cssH = canvas.clientHeight;
   if (cssW === 0 || cssH === 0) return;
-  if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
+  if (
+    canvas.width !== Math.round(cssW * dpr) ||
+    canvas.height !== Math.round(cssH * dpr)
+  ) {
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssH * dpr);
   }
