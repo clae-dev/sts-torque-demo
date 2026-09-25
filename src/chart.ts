@@ -17,9 +17,9 @@ export interface ChartOptions {
   refLines?: number[];
 }
 
-const GRID = '#dde3e5';
-const AXIS_TEXT = '#85929a';
-const MARK = '#b9c3c7';
+const GRID = "#dde3e5";
+const AXIS_TEXT = "#85929a";
+const MARK = "#b9c3c7";
 
 /** 캔버스에 시계열 선 그래프. NaN은 선을 끊는다 */
 export function drawChart(canvas: HTMLCanvasElement, o: ChartOptions): void {
