@@ -49,7 +49,7 @@ export function drawChart(canvas: HTMLCanvasElement, o: ChartOptions): void {
   const Y = (v: number) => padT + (1 - (v - o.yMin) / (o.yMax - o.yMin)) * h;
 
   ctx.font = '11px "Pretendard Variable", Pretendard, system-ui, sans-serif';
-  ctx.textBaseline = 'middle';
+  ctx.textBaseline = "middle";
 
   // 가로 눈금
   ctx.lineWidth = 1;
