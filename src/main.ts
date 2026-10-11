@@ -16,8 +16,8 @@ import {
   type P2,
   type Phase,
   type SideName,
-} from './biomech';
-import { drawChart } from './chart';
+} from "./biomech";
+import { drawChart } from "./chart";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
