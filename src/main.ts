@@ -62,7 +62,7 @@ interface Rec {
 }
 
 let pose: PoseLandmarker | null = null;
-let mode: Mode = 'idle';
+let mode: Mode = "idle";
 let lastTs = 0;
 let camStart = 0;
 let stream: MediaStream | null = null;
