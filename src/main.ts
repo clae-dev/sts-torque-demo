@@ -41,10 +41,10 @@ const HIP = "#c7831a";
 const CAM_WINDOW = 20;
 
 const PHASE_LABEL: Record<Phase, string> = {
-  unknown: '자세를 찾는 중',
-  sit: '앉음',
-  rise: '일어서는 중',
-  stand: '섬',
+  unknown: "자세를 찾는 중",
+  sit: "앉음",
+  rise: "일어서는 중",
+  stand: "섬",
 };
 
 type Mode = 'idle' | 'file' | 'cam';
