@@ -1,6 +1,10 @@
-import './style.css';
-import type { PoseLandmarker, NormalizedLandmark, Landmark } from '@mediapipe/tasks-vision';
-import { createPoseLandmarker } from './pose';
+import "./style.css";
+import type {
+  PoseLandmarker,
+  NormalizedLandmark,
+  Landmark,
+} from "@mediapipe/tasks-vision";
+import { createPoseLandmarker } from "./pose";
 import {
   jointAngles,
   legFrom,
