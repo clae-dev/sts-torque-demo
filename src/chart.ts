@@ -104,8 +104,8 @@ export function drawChart(canvas: HTMLCanvasElement, o: ChartOptions): void {
   ctx.rect(padL, padT, w, h);
   ctx.clip();
   ctx.lineWidth = 2;
-  ctx.lineJoin = 'round';
-  ctx.lineCap = 'round';
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
   for (const s of o.series) {
     ctx.strokeStyle = s.color;
     ctx.beginPath();
