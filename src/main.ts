@@ -22,19 +22,19 @@ import { drawChart } from "./chart";
 const $ = <T extends HTMLElement>(id: string) =>
   document.getElementById(id) as T;
 
-const view = $<HTMLCanvasElement>('view');
-const video = $<HTMLVideoElement>('video');
-const statusEl = $('status');
-const countEl = $('count-n');
-const phaseEl = $('phase');
-const ofEl = $('count-of');
-const massEl = $<HTMLInputElement>('mass');
-const btnSample = $<HTMLButtonElement>('btn-sample');
-const btnCam = $<HTMLButtonElement>('btn-cam');
-const btnCsv = $<HTMLButtonElement>('btn-csv');
-const fileEl = $<HTMLInputElement>('file');
-const chartAngle = $<HTMLCanvasElement>('chart-angle');
-const chartMoment = $<HTMLCanvasElement>('chart-moment');
+const view = $<HTMLCanvasElement>("view");
+const video = $<HTMLVideoElement>("video");
+const statusEl = $("status");
+const countEl = $("count-n");
+const phaseEl = $("phase");
+const ofEl = $("count-of");
+const massEl = $<HTMLInputElement>("mass");
+const btnSample = $<HTMLButtonElement>("btn-sample");
+const btnCam = $<HTMLButtonElement>("btn-cam");
+const btnCsv = $<HTMLButtonElement>("btn-csv");
+const fileEl = $<HTMLInputElement>("file");
+const chartAngle = $<HTMLCanvasElement>("chart-angle");
+const chartMoment = $<HTMLCanvasElement>("chart-moment");
 
 const KNEE = '#0e7c7b';
 const HIP = '#c7831a';
