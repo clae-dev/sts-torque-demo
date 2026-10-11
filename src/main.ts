@@ -47,7 +47,7 @@ const PHASE_LABEL: Record<Phase, string> = {
   stand: "섬",
 };
 
-type Mode = 'idle' | 'file' | 'cam';
+type Mode = "idle" | "file" | "cam";
 
 interface Rec {
   t: number[];
