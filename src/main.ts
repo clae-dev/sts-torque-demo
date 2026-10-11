@@ -68,7 +68,13 @@ let camStart = 0;
 let stream: MediaStream | null = null;
 let rec: Rec = emptyRec();
 const counter = new SitToStandCounter();
-const ma = { hip: new MovingAverage(5), knee: new MovingAverage(5), ankle: new MovingAverage(5), mk: new MovingAverage(5), mh: new MovingAverage(5) };
+const ma = {
+  hip: new MovingAverage(5),
+  knee: new MovingAverage(5),
+  ankle: new MovingAverage(5),
+  mk: new MovingAverage(5),
+  mh: new MovingAverage(5),
+};
 const vis = { left: 0, right: 0, frames: 0 };
 let side: SideName = 'left';
 let peak = { knee: NaN, hip: NaN };
