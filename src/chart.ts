@@ -61,7 +61,7 @@ export function drawChart(canvas: HTMLCanvasElement, o: ChartOptions): void {
     ctx.lineTo(padL + w, y);
     ctx.stroke();
     ctx.fillStyle = AXIS_TEXT;
-    ctx.textAlign = 'right';
+    ctx.textAlign = "right";
     ctx.fillText(String(v), padL - 6, y);
   }
 
