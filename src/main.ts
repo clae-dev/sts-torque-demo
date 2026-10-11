@@ -19,7 +19,8 @@ import {
 } from "./biomech";
 import { drawChart } from "./chart";
 
-const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const $ = <T extends HTMLElement>(id: string) =>
+  document.getElementById(id) as T;
 
 const view = $<HTMLCanvasElement>('view');
 const video = $<HTMLVideoElement>('video');
