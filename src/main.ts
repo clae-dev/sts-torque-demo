@@ -36,8 +36,8 @@ const fileEl = $<HTMLInputElement>("file");
 const chartAngle = $<HTMLCanvasElement>("chart-angle");
 const chartMoment = $<HTMLCanvasElement>("chart-moment");
 
-const KNEE = '#0e7c7b';
-const HIP = '#c7831a';
+const KNEE = "#0e7c7b";
+const HIP = "#c7831a";
 const CAM_WINDOW = 20;
 
 const PHASE_LABEL: Record<Phase, string> = {
