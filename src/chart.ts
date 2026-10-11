@@ -67,8 +67,8 @@ export function drawChart(canvas: HTMLCanvasElement, o: ChartOptions): void {
 
   // 세로 시간 눈금
   const step = niceStep(xSpan / 6);
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
+  ctx.textAlign = "center";
+  ctx.textBaseline = "top";
   for (let t = Math.ceil(o.xMin / step) * step; t <= o.xMax + 1e-9; t += step) {
     ctx.fillStyle = AXIS_TEXT;
     ctx.fillText(`${+t.toFixed(1)}초`, X(t), padT + h + 6);
