@@ -80,7 +80,17 @@ let side: SideName = "left";
 let peak = { knee: NaN, hip: NaN };
 
 function emptyRec(): Rec {
-  return { t: [], hip: [], knee: [], ankle: [], mKnee: [], mHip: [], phase: [], count: [], marks: [] };
+  return {
+    t: [],
+    hip: [],
+    knee: [],
+    ankle: [],
+    mKnee: [],
+    mHip: [],
+    phase: [],
+    count: [],
+    marks: [],
+  };
 }
 
 function resetSession(): void {
