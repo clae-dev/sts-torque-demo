@@ -76,7 +76,7 @@ const ma = {
   mh: new MovingAverage(5),
 };
 const vis = { left: 0, right: 0, frames: 0 };
-let side: SideName = 'left';
+let side: SideName = "left";
 let peak = { knee: NaN, hip: NaN };
 
 function emptyRec(): Rec {
