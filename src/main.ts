@@ -124,7 +124,7 @@ const STEP = 1 / 30;
 
 function seek(t: number): Promise<void> {
   return new Promise((resolve) => {
-    video.addEventListener('seeked', () => resolve(), { once: true });
+    video.addEventListener("seeked", () => resolve(), { once: true });
     video.currentTime = t;
   });
 }
