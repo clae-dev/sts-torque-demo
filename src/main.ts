@@ -113,7 +113,7 @@ function mass(): number {
 
 async function ensurePose(): Promise<PoseLandmarker> {
   if (!pose) {
-    statusEl.textContent = '모델을 불러오는 중입니다';
+    statusEl.textContent = "모델을 불러오는 중입니다";
     pose = await createPoseLandmarker();
   }
   return pose;
