@@ -145,7 +145,7 @@ async function playFile(
   await ensurePose();
   if (my !== session) return;
   resetSession();
-  mode = 'file';
+  mode = "file";
   video.pause();
   video.srcObject = null;
   video.src = src;
