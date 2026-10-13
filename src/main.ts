@@ -130,7 +130,11 @@ function seek(t: number): Promise<void> {
 }
 
 /** 영상 파일은 재생하지 않고 1/30초씩 이동하며 프레임마다 계산한다(프레임 누락 없음, 같은 영상이면 같은 결과) */
-async function playFile(src: string, label: string, note: string): Promise<void> {
+async function playFile(
+  src: string,
+  label: string,
+  note: string,
+): Promise<void> {
   stopCam();
   const my = ++session;
   // 이전 영상의 추적 상태가 남지 않게 모델을 새로 만든다
