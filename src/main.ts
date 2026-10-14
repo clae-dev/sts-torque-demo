@@ -198,8 +198,8 @@ async function startCam(): Promise<void> {
   }
   session++;
   resetSession();
-  mode = 'cam';
-  video.removeAttribute('src');
+  mode = "cam";
+  video.removeAttribute("src");
   video.srcObject = stream;
   video.playbackRate = 1;
   await video.play();
