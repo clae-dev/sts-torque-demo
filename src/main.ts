@@ -159,7 +159,7 @@ async function playFile(
       "영상을 열 수 없습니다. mp4(H.264) 파일인지 확인해 주세요";
     mode = "idle";
   });
-  if (mode !== 'file' || my !== session) return;
+  if (mode !== "file" || my !== session) return;
   const dur = video.duration;
   const tsBase = lastTs + 1000;
   massUsed = mass();
