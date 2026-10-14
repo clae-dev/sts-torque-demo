@@ -178,7 +178,10 @@ async function playFile(
   mode = "idle";
   const c = counter.state.count;
   statusEl.textContent =
-    (c >= 5 ? '분석을 마쳤습니다.' : `분석을 마쳤습니다. 일어선 횟수가 ${c}회라 5회 시간은 계산하지 않았습니다.`) + note;
+    (c >= 5
+      ? "분석을 마쳤습니다."
+      : `분석을 마쳤습니다. 일어선 횟수가 ${c}회라 5회 시간은 계산하지 않았습니다.`) +
+    note;
 }
 
 async function startCam(): Promise<void> {
