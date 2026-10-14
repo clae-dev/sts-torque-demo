@@ -187,7 +187,10 @@ async function playFile(
 async function startCam(): Promise<void> {
   await ensurePose();
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: false,
+    });
   } catch {
     statusEl.textContent = '웹캠을 쓸 수 없습니다. 브라우저의 카메라 권한을 확인해 주세요';
     return;
