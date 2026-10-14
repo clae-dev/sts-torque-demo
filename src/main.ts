@@ -172,7 +172,8 @@ async function playFile(
     const ts = tsBase + Math.round(t * 1000);
     lastTs = ts;
     analyze(t, ts);
-    if (i % 3 === 0) statusEl.textContent = `${label} 분석 중 ${Math.round((i / n) * 100)}%`;
+    if (i % 3 === 0)
+      statusEl.textContent = `${label} 분석 중 ${Math.round((i / n) * 100)}%`;
   }
   mode = 'idle';
   const c = counter.state.count;
