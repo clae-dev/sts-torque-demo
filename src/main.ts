@@ -155,8 +155,9 @@ async function playFile(
       once: true,
     });
   }).catch(() => {
-    statusEl.textContent = '영상을 열 수 없습니다. mp4(H.264) 파일인지 확인해 주세요';
-    mode = 'idle';
+    statusEl.textContent =
+      "영상을 열 수 없습니다. mp4(H.264) 파일인지 확인해 주세요";
+    mode = "idle";
   });
   if (mode !== 'file' || my !== session) return;
   const dur = video.duration;
