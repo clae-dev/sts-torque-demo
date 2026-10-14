@@ -175,7 +175,7 @@ async function playFile(
     if (i % 3 === 0)
       statusEl.textContent = `${label} 분석 중 ${Math.round((i / n) * 100)}%`;
   }
-  mode = 'idle';
+  mode = "idle";
   const c = counter.state.count;
   statusEl.textContent =
     (c >= 5 ? '분석을 마쳤습니다.' : `분석을 마쳤습니다. 일어선 횟수가 ${c}회라 5회 시간은 계산하지 않았습니다.`) + note;
