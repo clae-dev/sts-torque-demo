@@ -150,8 +150,10 @@ async function playFile(
   video.srcObject = null;
   video.src = src;
   await new Promise<void>((resolve, reject) => {
-    video.addEventListener('loadeddata', () => resolve(), { once: true });
-    video.addEventListener('error', () => reject(new Error('load')), { once: true });
+    video.addEventListener("loadeddata", () => resolve(), { once: true });
+    video.addEventListener("error", () => reject(new Error("load")), {
+      once: true,
+    });
   }).catch(() => {
     statusEl.textContent = '영상을 열 수 없습니다. mp4(H.264) 파일인지 확인해 주세요';
     mode = 'idle';
