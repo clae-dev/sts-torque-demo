@@ -192,7 +192,8 @@ async function startCam(): Promise<void> {
       audio: false,
     });
   } catch {
-    statusEl.textContent = '웹캠을 쓸 수 없습니다. 브라우저의 카메라 권한을 확인해 주세요';
+    statusEl.textContent =
+      "웹캠을 쓸 수 없습니다. 브라우저의 카메라 권한을 확인해 주세요";
     return;
   }
   session++;
