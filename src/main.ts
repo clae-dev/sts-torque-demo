@@ -204,8 +204,9 @@ async function startCam(): Promise<void> {
   video.playbackRate = 1;
   await video.play();
   camStart = performance.now();
-  btnCam.textContent = '웹캠 끄기';
-  statusEl.textContent = '옆모습이 화면에 다 들어오게 앉아 주세요. 발끝까지 보여야 합니다';
+  btnCam.textContent = "웹캠 끄기";
+  statusEl.textContent =
+    "옆모습이 화면에 다 들어오게 앉아 주세요. 발끝까지 보여야 합니다";
   video.requestVideoFrameCallback(onFrame);
 }
 
