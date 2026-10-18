@@ -215,9 +215,11 @@ function stopCam(): void {
     stream.getTracks().forEach((t) => t.stop());
     stream = null;
   }
-  if (mode === 'cam') {
-    mode = 'idle';
-    statusEl.textContent = rec.t.length ? '웹캠을 껐습니다. CSV로 기록을 저장할 수 있습니다' : '웹캠을 껐습니다';
+  if (mode === "cam") {
+    mode = "idle";
+    statusEl.textContent = rec.t.length
+      ? "웹캠을 껐습니다. CSV로 기록을 저장할 수 있습니다"
+      : "웹캠을 껐습니다";
   }
   btnCam.textContent = '웹캠 켜기';
 }
