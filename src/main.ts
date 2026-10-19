@@ -224,8 +224,12 @@ function stopCam(): void {
   btnCam.textContent = "웹캠 켜기";
 }
 
-btnSample.addEventListener('click', () =>
-  playFile(`${import.meta.env.BASE_URL}sample.mp4`, '예시 영상', ' 예시 영상은 AI로 생성한 영상입니다(일어서기 2회 클립을 3번 이어 붙임).'),
+btnSample.addEventListener("click", () =>
+  playFile(
+    `${import.meta.env.BASE_URL}sample.mp4`,
+    "예시 영상",
+    " 예시 영상은 AI로 생성한 영상입니다(일어서기 2회 클립을 3번 이어 붙임).",
+  ),
 );
 btnCam.addEventListener('click', () => (stream ? stopCam() : startCam()));
 fileEl.addEventListener('change', () => {
