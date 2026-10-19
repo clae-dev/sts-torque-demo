@@ -221,7 +221,7 @@ function stopCam(): void {
       ? "웹캠을 껐습니다. CSV로 기록을 저장할 수 있습니다"
       : "웹캠을 껐습니다";
   }
-  btnCam.textContent = '웹캠 켜기';
+  btnCam.textContent = "웹캠 켜기";
 }
 
 btnSample.addEventListener('click', () =>
