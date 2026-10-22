@@ -284,7 +284,10 @@ function processPose(
   if (vis.frames < 15) {
     for (const s of ["left", "right"] as const) {
       const ix = LEG_INDEX[s];
-      vis[s] += [ix.hip, ix.knee, ix.ankle, ix.heel, ix.toe].reduce((a, i) => a + (lm[i].visibility ?? 0), 0);
+      vis[s] += [ix.hip, ix.knee, ix.ankle, ix.heel, ix.toe].reduce(
+        (a, i) => a + (lm[i].visibility ?? 0),
+        0,
+      );
     }
     vis.frames++;
     side = vis.left >= vis.right ? 'left' : 'right';
