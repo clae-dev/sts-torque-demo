@@ -231,8 +231,8 @@ btnSample.addEventListener("click", () =>
     " 예시 영상은 AI로 생성한 영상입니다(일어서기 2회 클립을 3번 이어 붙임).",
   ),
 );
-btnCam.addEventListener('click', () => (stream ? stopCam() : startCam()));
-fileEl.addEventListener('change', () => {
+btnCam.addEventListener("click", () => (stream ? stopCam() : startCam()));
+fileEl.addEventListener("change", () => {
   const f = fileEl.files?.[0];
   if (f) playFile(URL.createObjectURL(f), f.name, '');
   fileEl.value = '';
