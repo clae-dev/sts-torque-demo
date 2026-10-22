@@ -237,8 +237,8 @@ fileEl.addEventListener("change", () => {
   if (f) playFile(URL.createObjectURL(f), f.name, "");
   fileEl.value = "";
 });
-btnCsv.addEventListener('click', downloadCsv);
-massEl.addEventListener('change', recomputeMoments);
+btnCsv.addEventListener("click", downloadCsv);
+massEl.addEventListener("change", recomputeMoments);
 
 // ---------- 프레임 처리 ----------
 
