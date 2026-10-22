@@ -296,7 +296,11 @@ function processPose(
   const px = legFrom(lm, side, W, H);
   const world = legFrom(wl, side);
   const raw = jointAngles(px);
-  const a = { hip: ma.hip.push(raw.hip), knee: ma.knee.push(raw.knee), ankle: ma.ankle.push(raw.ankle) };
+  const a = {
+    hip: ma.hip.push(raw.hip),
+    knee: ma.knee.push(raw.knee),
+    ankle: ma.ankle.push(raw.ankle),
+  };
   const thighPx = Math.hypot(px.hip.x - px.knee.x, px.hip.y - px.knee.y);
   const before = counter.state.count;
   const st = counter.update(t, a, px.hip.y, thighPx);
