@@ -234,8 +234,8 @@ btnSample.addEventListener("click", () =>
 btnCam.addEventListener("click", () => (stream ? stopCam() : startCam()));
 fileEl.addEventListener("change", () => {
   const f = fileEl.files?.[0];
-  if (f) playFile(URL.createObjectURL(f), f.name, '');
-  fileEl.value = '';
+  if (f) playFile(URL.createObjectURL(f), f.name, "");
+  fileEl.value = "";
 });
 btnCsv.addEventListener('click', downloadCsv);
 massEl.addEventListener('change', recomputeMoments);
