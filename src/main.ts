@@ -272,7 +272,11 @@ function analyze(t: number, ts: number): void {
   else drawFrame(null, null);
 }
 
-function processPose(t: number, lm: NormalizedLandmark[], wl: Landmark[]): void {
+function processPose(
+  t: number,
+  lm: NormalizedLandmark[],
+  wl: Landmark[],
+): void {
   const W = video.videoWidth;
   const H = video.videoHeight;
 
