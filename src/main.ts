@@ -290,7 +290,7 @@ function processPose(
       );
     }
     vis.frames++;
-    side = vis.left >= vis.right ? 'left' : 'right';
+    side = vis.left >= vis.right ? "left" : "right";
   }
 
   const px = legFrom(lm, side, W, H);
