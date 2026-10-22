@@ -282,7 +282,7 @@ function processPose(
 
   // 처음 15프레임 동안 잘 보이는 쪽을 모으고, 그 뒤로는 고정
   if (vis.frames < 15) {
-    for (const s of ['left', 'right'] as const) {
+    for (const s of ["left", "right"] as const) {
       const ix = LEG_INDEX[s];
       vis[s] += [ix.hip, ix.knee, ix.ankle, ix.heel, ix.toe].reduce((a, i) => a + (lm[i].visibility ?? 0), 0);
     }
