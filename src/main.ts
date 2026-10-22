@@ -255,7 +255,7 @@ function recomputeMoments(): void {
 }
 
 function onFrame(now: number): void {
-  if (mode !== 'cam' || !pose) return;
+  if (mode !== "cam" || !pose) return;
   const ts = Math.max(lastTs + 1, Math.round(performance.now()));
   lastTs = ts;
   massUsed = mass();
