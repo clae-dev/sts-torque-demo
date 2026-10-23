@@ -364,7 +364,7 @@ function drawFrame(
     view.width = W;
     view.height = H;
   }
-  const ctx = view.getContext('2d')!;
+  const ctx = view.getContext("2d")!;
   ctx.drawImage(video, 0, 0, W, H);
   ctx.fillStyle = 'rgba(16, 24, 29, 0.28)';
   ctx.fillRect(0, 0, W, H);
