@@ -389,10 +389,10 @@ function drawFrame(
     ctx.lineTo(q.x, q.y);
     ctx.stroke();
   };
-  seg(leg.shoulder, leg.hip, '#ffffff');
-  seg(leg.hip, leg.knee, '#ffffff');
-  seg(leg.knee, leg.ankle, '#ffffff');
-  seg(leg.ankle, leg.toe, '#ffffff');
+  seg(leg.shoulder, leg.hip, "#ffffff");
+  seg(leg.hip, leg.knee, "#ffffff");
+  seg(leg.knee, leg.ankle, "#ffffff");
+  seg(leg.ankle, leg.toe, "#ffffff");
 
   arc(ctx, leg.hip, leg.shoulder, leg.knee, HIP, a.hip, u);
   arc(ctx, leg.knee, leg.hip, leg.ankle, KNEE, a.knee, u);
