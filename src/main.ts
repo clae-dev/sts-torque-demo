@@ -421,7 +421,7 @@ function arc(
   let d = t2 - t1;
   while (d > Math.PI) d -= 2 * Math.PI;
   while (d < -Math.PI) d += 2 * Math.PI;
-  ctx.fillStyle = color + '55';
+  ctx.fillStyle = color + "55";
   ctx.strokeStyle = color;
   ctx.lineWidth = 4 * u;
   ctx.beginPath();
