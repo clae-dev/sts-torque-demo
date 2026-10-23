@@ -405,7 +405,15 @@ function drawFrame(
   }
 }
 
-function arc(ctx: CanvasRenderingContext2D, b: P2, a: P2, c: P2, color: string, deg: number, u: number): void {
+function arc(
+  ctx: CanvasRenderingContext2D,
+  b: P2,
+  a: P2,
+  c: P2,
+  color: string,
+  deg: number,
+  u: number,
+): void {
   if (!Number.isFinite(deg)) return;
   const r = 46 * u;
   const t1 = Math.atan2(a.y - b.y, a.x - b.x);
