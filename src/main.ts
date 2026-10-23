@@ -371,8 +371,8 @@ function drawFrame(
   if (!lm || !leg || !a) return;
 
   const u = Math.max(W, H) / 1000; // 해상도에 맞춘 선 굵기 단위
-  ctx.lineCap = 'round';
-  ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(255,255,255,0.45)";
   ctx.lineWidth = 2.5 * u;
   ctx.beginPath();
   for (const [i, j] of BODY) {
