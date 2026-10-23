@@ -398,7 +398,7 @@ function drawFrame(
   arc(ctx, leg.knee, leg.hip, leg.ankle, KNEE, a.knee, u);
 
   for (const p of [leg.shoulder, leg.hip, leg.knee, leg.ankle, leg.toe]) {
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = "#ffffff";
     ctx.beginPath();
     ctx.arc(p.x, p.y, 6 * u, 0, Math.PI * 2);
     ctx.fill();
