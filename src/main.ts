@@ -352,7 +352,11 @@ const BODY: [number, number][] = [
   [28, 32],
 ];
 
-function drawFrame(lm: NormalizedLandmark[] | null, leg: Leg | null, a?: { hip: number; knee: number }): void {
+function drawFrame(
+  lm: NormalizedLandmark[] | null,
+  leg: Leg | null,
+  a?: { hip: number; knee: number },
+): void {
   const W = video.videoWidth;
   const H = video.videoHeight;
   if (!W || !H) return;
