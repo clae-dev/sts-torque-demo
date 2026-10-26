@@ -439,8 +439,8 @@ function arc(
   const ly = b.y + Math.sin(mid) * r * 1.9;
   const label = `${Math.round(deg)}°`;
   ctx.font = `800 ${Math.round(30 * u)}px "Pretendard Variable", Pretendard, sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
   const tw = ctx.measureText(label).width;
   ctx.fillStyle = color;
   roundRect(ctx, lx - tw / 2 - 10 * u, ly - 21 * u, tw + 20 * u, 42 * u, 8 * u);
