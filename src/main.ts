@@ -445,7 +445,7 @@ function arc(
   ctx.fillStyle = color;
   roundRect(ctx, lx - tw / 2 - 10 * u, ly - 21 * u, tw + 20 * u, 42 * u, 8 * u);
   ctx.fill();
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = "#ffffff";
   ctx.fillText(label, lx, ly + 1 * u);
 }
 
