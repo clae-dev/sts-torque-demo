@@ -474,7 +474,10 @@ function renderCharts(): void {
     xMax = Math.max(CAM_WINDOW, tEnd);
     xMin = xMax - CAM_WINDOW;
   } else {
-    xMax = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : Math.max(10, tEnd);
+    xMax =
+      Number.isFinite(video.duration) && video.duration > 0
+        ? video.duration
+        : Math.max(10, tEnd);
   }
   drawChart(chartAngle, {
     t: rec.t,
