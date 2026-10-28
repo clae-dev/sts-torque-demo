@@ -470,7 +470,7 @@ function renderCharts(): void {
   const tEnd = rec.t.length ? rec.t[rec.t.length - 1] : 0;
   let xMin = 0;
   let xMax: number;
-  if (mode === 'cam') {
+  if (mode === "cam") {
     xMax = Math.max(CAM_WINDOW, tEnd);
     xMin = xMax - CAM_WINDOW;
   } else {
