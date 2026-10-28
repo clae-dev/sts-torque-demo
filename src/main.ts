@@ -522,8 +522,8 @@ function fmt(v: number, d = 0): string {
 function renderReadout(): void {
   const st = counter.state;
   countEl.textContent = String(Math.min(st.count, 99));
-  ofEl.textContent = st.count > 5 ? '회' : '/5';
-  phaseEl.textContent = rec.t.length ? PHASE_LABEL[st.phase] : '대기';
+  ofEl.textContent = st.count > 5 ? "회" : "/5";
+  phaseEl.textContent = rec.t.length ? PHASE_LABEL[st.phase] : "대기";
   const time = counter.fiveRepTime;
   $('r-time').textContent = time === null ? '-' : time.toFixed(1);
   $('r-knee').textContent = fmt(peak.knee);
