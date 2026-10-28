@@ -516,7 +516,7 @@ function renderCharts(): void {
 }
 
 function fmt(v: number, d = 0): string {
-  return Number.isFinite(v) ? v.toFixed(d) : '-';
+  return Number.isFinite(v) ? v.toFixed(d) : "-";
 }
 
 function renderReadout(): void {
