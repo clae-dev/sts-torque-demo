@@ -492,7 +492,10 @@ function renderCharts(): void {
     yTicks: [60, 90, 120, 150, 180],
     marks: rec.marks,
   });
-  const top = Math.max(60, Math.ceil(Math.max(peak.knee || 0, peak.hip || 0) / 20) * 20 + 10);
+  const top = Math.max(
+    60,
+    Math.ceil(Math.max(peak.knee || 0, peak.hip || 0) / 20) * 20 + 10,
+  );
   const step = top > 120 ? 40 : 20;
   const ticks: number[] = [];
   for (let v = 0; v <= top; v += step) ticks.push(v);
