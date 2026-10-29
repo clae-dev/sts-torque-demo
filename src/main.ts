@@ -561,7 +561,7 @@ function downloadCsv(): void {
   URL.revokeObjectURL(a.href);
 }
 
-window.addEventListener('resize', renderCharts);
+window.addEventListener("resize", renderCharts);
 
 // 자동 점검용: 현재 결과 요약
 (window as unknown as { stsResult: () => unknown }).stsResult = () => ({
