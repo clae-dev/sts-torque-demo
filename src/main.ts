@@ -525,12 +525,14 @@ function renderReadout(): void {
   ofEl.textContent = st.count > 5 ? "회" : "/5";
   phaseEl.textContent = rec.t.length ? PHASE_LABEL[st.phase] : "대기";
   const time = counter.fiveRepTime;
-  $('r-time').textContent = time === null ? '-' : time.toFixed(1);
-  $('r-knee').textContent = fmt(peak.knee);
-  $('r-hip').textContent = fmt(peak.hip);
-  $('r-knee-kg').textContent = fmt(peak.knee / mass(), 2);
-  $('r-hip-kg').textContent = fmt(peak.hip / mass(), 2);
-  $('r-side').textContent = rec.t.length ? rec.t.length.toLocaleString('ko-KR') : '-';
+  $("r-time").textContent = time === null ? "-" : time.toFixed(1);
+  $("r-knee").textContent = fmt(peak.knee);
+  $("r-hip").textContent = fmt(peak.hip);
+  $("r-knee-kg").textContent = fmt(peak.knee / mass(), 2);
+  $("r-hip-kg").textContent = fmt(peak.hip / mass(), 2);
+  $("r-side").textContent = rec.t.length
+    ? rec.t.length.toLocaleString("ko-KR")
+    : "-";
 }
 
 function downloadCsv(): void {
