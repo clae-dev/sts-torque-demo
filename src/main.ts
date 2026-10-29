@@ -551,7 +551,7 @@ function downloadCsv(): void {
       fmt(rec.mKnee[i] / m, 3),
       rec.phase[i],
       rec.count[i],
-    ].join(','),
+    ].join(","),
   );
   const blob = new Blob([[head, ...rows].join('\n')], { type: 'text/csv' });
   const a = document.createElement('a');
