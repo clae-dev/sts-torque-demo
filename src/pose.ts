@@ -1,4 +1,4 @@
-import { FilesetResolver, PoseLandmarker } from '@mediapipe/tasks-vision';
+import { FilesetResolver, PoseLandmarker } from "@mediapipe/tasks-vision";
 
 const BASE = import.meta.env.BASE_URL;
 
