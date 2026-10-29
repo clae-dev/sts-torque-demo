@@ -17,7 +17,7 @@ export async function createPoseLandmarker(): Promise<PoseLandmarker> {
       minTrackingConfidence: 0.5,
     });
   try {
-    return await make('GPU');
+    return await make("GPU");
   } catch {
     return await make('CPU');
   }
