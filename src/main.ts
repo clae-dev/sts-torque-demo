@@ -571,8 +571,14 @@ window.addEventListener("resize", renderCharts);
   fiveRepTime: counter.fiveRepTime,
   peakKnee: peak.knee,
   peakHip: peak.hip,
-  kneeRange: [Math.min(...rec.knee.filter(Number.isFinite)), Math.max(...rec.knee.filter(Number.isFinite))],
-  hipRange: [Math.min(...rec.hip.filter(Number.isFinite)), Math.max(...rec.hip.filter(Number.isFinite))],
+  kneeRange: [
+    Math.min(...rec.knee.filter(Number.isFinite)),
+    Math.max(...rec.knee.filter(Number.isFinite)),
+  ],
+  hipRange: [
+    Math.min(...rec.hip.filter(Number.isFinite)),
+    Math.max(...rec.hip.filter(Number.isFinite)),
+  ],
   mode,
   marks: rec.marks.map((t) => +t.toFixed(2)),
   startT: counter.state.startT,
