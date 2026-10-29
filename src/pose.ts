@@ -4,7 +4,7 @@ const BASE = import.meta.env.BASE_URL;
 
 export async function createPoseLandmarker(): Promise<PoseLandmarker> {
   const fileset = await FilesetResolver.forVisionTasks(`${BASE}mediapipe/wasm`);
-  const make = (delegate: 'GPU' | 'CPU') =>
+  const make = (delegate: "GPU" | "CPU") =>
     PoseLandmarker.createFromOptions(fileset, {
       baseOptions: { modelAssetPath: `${BASE}models/pose_landmarker_full.task`, delegate },
       runningMode: 'VIDEO',
