@@ -586,7 +586,8 @@ window.addEventListener("resize", renderCharts);
 
 ensurePose()
   .then(() => {
-    statusEl.textContent = '예시 영상을 보거나, 옆에서 찍은 의자 일어서기 영상을 올려 주세요';
+    statusEl.textContent =
+      "예시 영상을 보거나, 옆에서 찍은 의자 일어서기 영상을 올려 주세요";
   })
   .catch(() => {
     statusEl.textContent = '자세 추정 모델을 불러오지 못했습니다. 새로고침해 주세요';
