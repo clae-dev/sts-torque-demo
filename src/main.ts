@@ -536,7 +536,8 @@ function renderReadout(): void {
 }
 
 function downloadCsv(): void {
-  const head = 't_s,side,hip_deg,knee_deg,ankle_deg,knee_moment_Nm,hip_moment_Nm,knee_moment_Nm_per_kg,phase,count';
+  const head =
+    "t_s,side,hip_deg,knee_deg,ankle_deg,knee_moment_Nm,hip_moment_Nm,knee_moment_Nm_per_kg,phase,count";
   const m = mass();
   const rows = rec.t.map((t, i) =>
     [
