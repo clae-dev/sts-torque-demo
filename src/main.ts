@@ -556,7 +556,7 @@ function downloadCsv(): void {
   const blob = new Blob([[head, ...rows].join("\n")], { type: "text/csv" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = 'sit_to_stand.csv';
+  a.download = "sit_to_stand.csv";
   a.click();
   URL.revokeObjectURL(a.href);
 }
