@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>의자 일어서기 관절 토크 데모</title>
+    <meta name="description" content="옆에서 찍은 5회 의자 일어서기 영상으로 관절 각도와 준정적 관절 모멘트를 브라우저 안에서 계산하는 데모" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+  </head>
+  <body>
+    <header class="top">
+      <div class="title">
+        <h1>의자 일어서기, 관절에 걸리는 힘</h1>
+        <p class="lede">
+          옆에서 찍은 5회 의자 일어서기 영상으로 고관절·무릎 각도와 준정적 관절 모멘트를 계산합니다.
+          영상은 이 브라우저 안에서만 처리되고 어디에도 저장·전송되지 않습니다.
+        </p>
+      </div>
+      <form class="controls" id="controls" onsubmit="return false">
+        <label class="field">
+          <span>체중</span>
+          <input id="mass" type="number" inputmode="decimal" min="25" max="200" step="0.5" value="65" />
+          <span class="unit">kg</span>
+        </label>
+        <button type="button" id="btn-sample" class="primary">예시 영상으로 보기</button>
+        <label class="button" for="file">영상 올리기</label>
+        <input id="file" type="file" accept="video/*" hidden />
+        <button type="button" id="btn-cam">웹캠 켜기</button>
+        <button type="button" id="btn-csv" disabled>CSV 저장</button>
+      </form>
+    </header>
+
+    <main class="stage">
+      <div class="view-col">
+      <section class="view" aria-label="영상과 관절 뼈대">
+        <canvas id="view" width="960" height="540"></canvas>
+        <video id="video" playsinline muted hidden></video>
+        <div class="count" aria-live="polite">
+          <span id="count-n">0</span><span class="of" id="count-of">/5</span>
+          <span class="count-label" id="phase">대기</span>
+        </div>
+      </section>
+      <p class="status" id="status" aria-live="polite">모델을 불러오는 중입니다</p>
+      </div>
+
+      <section class="charts" aria-label="그래프">
+        <figure>
+          <figcaption>
+            관절 각도 <span class="unit">도</span>
+            <span class="legend"><i class="k"></i>무릎 <i class="h"></i>고관절</span>
+          </figcaption>
+          <div class="plot"><canvas id="chart-angle"></canvas></div>
+        </figure>
+        <figure>
+          <figcaption>
+            신전 모멘트, 다리 한쪽 <span class="unit">N·m</span>
+            <span class="legend"><i class="k"></i>무릎 <i class="h"></i>고관절</span>
+          </figcaption>
+          <div class="plot"><canvas id="chart-moment"></canvas></div>
+          <p class="note">엉덩이가 의자에서 떨어진 구간만 그립니다</p>
+        </figure>
+      </section>
+    </main>
+
+    <section class="readout" aria-label="결과">
+      <div>
+        <p class="k">5회 걸린 시간</p>
+        <p class="v"><span id="r-time">-</span><small>초</small></p>
+        <p class="s">AWGS 2019 참고값 12초</p>
+      </div>
+      <div>
+        <p class="k">최대 무릎 신전 모멘트</p>
+        <p class="v"><span id="r-knee">-</span><small>N·m</small></p>
+        <p class="s">체중당 <span id="r-knee-kg">-</span> N·m/kg</p>
+      </div>
+      <div>
+        <p class="k">최대 고관절 신전 모멘트</p>
+        <p class="v"><span id="r-hip">-</span><small>N·m</small></p>
+        <p class="s">체중당 <span id="r-hip-kg">-</span> N·m/kg</p>
+      </div>
+      <div>
+        <p class="k">분석한 프레임</p>
+        <p class="v"><span id="r-side">-</span><small>장</small></p>
+        <p class="s">영상 파일은 1초에 30장씩 계산</p>
+      </div>
+    </section>
+
+    <section class="method">
+      <div>
+        <h2>계산 방법</h2>
+        <ol>
+          <li>MediaPipe Pose Landmarker로 프레임마다 관절 33개를 찾습니다.</li>
+          <li>어깨·고관절·무릎·발목·발끝 좌표로 시상면 2D 각도를 구합니다. 곧게 펴면 180도입니다.</li>
+          <li>
+            체중에 Winter(2009) 분절 비율을 곱해 분절 질량을 정합니다. 머리·팔·몸통 0.678, 허벅지 0.100.
+            질량중심은 고관절에서 어깨 쪽 0.626, 허벅지 위에서 0.433 지점입니다.
+          </li>
+          <li>
+            무릎 모멘트는 무릎 위 질량(몸통 절반과 허벅지)의 무게와, 무릎에서 그 질량중심까지 수평 거리의 곱입니다.
+            고관절도 같은 방식입니다. 거리는 MediaPipe가 추정한 미터 단위 좌표를 씁니다.
+          </li>
+          <li>
+            무릎 115도 미만이면 앉음, 155도 넘으면 섬으로 봅니다. 시간은 몸통을 숙이기 시작한 순간부터 다섯 번째로 선
+            순간까지입니다.
+          </li>
+        </ol>
+      </div>
+      <div>
+        <h2>한계</h2>
+        <ul>
+          <li>카메라 한 대, 2D입니다. 몸이 카메라와 비스듬하면 각도와 거리가 틀어집니다.</li>
+          <li>힘판이 없어 바닥 반력을 재지 않습니다. 좌우 다리가 체중을 반씩 나눈다고 가정합니다.</li>
+          <li>관성을 무시한 준정적 근사라, 빠르게 일어설수록 실제보다 낮게 나옵니다.</li>
+          <li>OpenCap·OpenSim 같은 기준 도구와 비교 검증은 하지 않았습니다.</li>
+          <li>의료 판정 도구가 아닙니다. 12초는 AWGS 2019가 제시한 참고값으로만 표시합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <h2>참고한 자료</h2>
+      <ul class="refs">
+        <li>Jo J. 외. Joint torque estimation from daily living motion for passive sarcopenia monitoring in older adults. J. NeuroEng. Rehabil. 23(1), 2026.</li>
+        <li>Uhlrich S. D. 외. OpenCap: Human movement dynamics from smartphone videos. PLOS Comput. Biol. 19(10), e1011462, 2023.</li>
+        <li>Asian Working Group for Sarcopenia: 2019 Consensus Update on Sarcopenia Diagnosis and Treatment. J. Am. Med. Dir. Assoc. 21(3), 300–307, 2020.</li>
+        <li>Winter D. A. Biomechanics and Motor Control of Human Movement, 4판. Wiley, 2009.</li>
+        <li>Bazarevsky V. 외. BlazePose: On-device Real-time Body Pose tracking. arXiv 2006.10204, 2020.</li>
+      </ul>
+      <p class="src"><a href="https://github.com/clae-dev/sts-torque-demo">소스 코드</a></p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
