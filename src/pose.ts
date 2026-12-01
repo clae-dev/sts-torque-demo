@@ -19,6 +19,6 @@ export async function createPoseLandmarker(): Promise<PoseLandmarker> {
   try {
     return await make("GPU");
   } catch {
-    return await make('CPU');
+    return await make("CPU");
   }
 }
