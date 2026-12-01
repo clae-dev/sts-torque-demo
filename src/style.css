@@ -19,7 +19,13 @@
   --s7: 48px;
   --s8: 64px;
 
-  font-family: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family:
+    "Pretendard Variable",
+    Pretendard,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
   color: var(--ink);
   background: var(--bg);
   font-feature-settings: 'tnum' 1;
